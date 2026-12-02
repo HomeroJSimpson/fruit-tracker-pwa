@@ -1,0 +1,145 @@
+{
+  "app": {
+    "title": "Better Stomach",
+    "subtitle": "Your Friendly Neighborhood Fruit Tree Map",
+    "submitLabel": "Save tree",
+    "theme": {
+      "accent": "#2e7d32"
+    }
+  },
+  "backend": {
+    "endpointUrl": "https://script.google.com/macros/s/AKfycbwwkziDZF0LNLpR5Ifhou2m7tDeoSeZbegMJrypT-m3nxTsmHYY4M4Aq-UpxZTQ38cf/exec",
+    "apiToken": "1A9SxlxJzKtYd387qekDeDuZlTWZeM6Tc13C2akNrjlGHq9pSwWpYeQFPZ_zzho_0I3pfvfspA7Dc",
+    "timeoutMs": 45000
+  },
+  "geolocation": {
+    "enableHighAccuracy": true,
+    "timeout": 15000,
+    "maximumAge": 60000
+  },
+  "images": {
+    "maxDimension": 1600,
+    "jpegQuality": 0.8
+  },
+  "groups": {
+    "observed": {
+      "label": "Observed"
+    },
+    "tree": {
+      "label": "Tree"
+    },
+    "harvest": {
+      "label": "Harvest season",
+      "help": "Optional. Leave blank if unknown."
+    }
+  },
+  "fields": [
+    {
+      "key": "location",
+      "label": "Location",
+      "type": "geolocation",
+      "group": "observed",
+      "auto": true,
+      "required": true
+    },
+    {
+      "key": "timestamp",
+      "label": "Date & time",
+      "type": "datetime",
+      "group": "observed",
+      "auto": true,
+      "required": true
+    },
+    {
+      "key": "name",
+      "label": "Name",
+      "type": "text",
+      "group": "tree",
+      "required": true,
+      "unique": true,
+      "maxLength": 40,
+      "placeholder": "e.g. Oak St apple #2",
+      "help": "Short ID for this tree. Must be unique."
+    },
+    {
+      "key": "species",
+      "label": "Species",
+      "type": "select",
+      "group": "tree",
+      "required": true,
+      "options": [
+        "Apple",
+        "Cherry",
+        "Lemon",
+        "Lime",
+        "Loquat",
+        "Orange",
+        "Plum",
+        "Other"
+      ]
+    },
+    {
+      "key": "species_other",
+      "label": "Other species",
+      "type": "text",
+      "group": "tree",
+      "required": true,
+      "maxLength": 40,
+      "placeholder": "e.g. Guava",
+      "showWhen": {
+        "key": "species",
+        "equals": "Other"
+      }
+    },
+    {
+      "key": "variety",
+      "label": "Variety",
+      "type": "text",
+      "group": "tree",
+      "required": false,
+      "maxLength": 40,
+      "placeholder": "e.g. Granny Smith"
+    },
+    {
+      "key": "description",
+      "label": "Description",
+      "type": "textarea",
+      "group": "tree",
+      "wide": true,
+      "required": false,
+      "maxLength": 1000,
+      "rows": 4,
+      "placeholder": "Variety, condition, fruiting season, access notes…"
+    },
+    {
+      "key": "harvest_start",
+      "label": "Season start",
+      "type": "date",
+      "group": "harvest",
+      "required": false,
+      "prefill": "today",
+      "help": "When the fruit starts ripening"
+    },
+    {
+      "key": "harvest_end",
+      "label": "Season end",
+      "type": "date",
+      "group": "harvest",
+      "required": false,
+      "afterField": "harvest_start",
+      "help": "When the fruit is typically finished"
+    },
+    {
+      "key": "photos",
+      "label": "Photos",
+      "type": "photos",
+      "required": false,
+      "maxCount": 3,
+      "accept": "image/*",
+      "help": "Take up to 3 photos with the camera. Images are resized before upload.",
+      "capture": "environment",
+      "group": "tree",
+      "wide": true
+    }
+  ]
+}
